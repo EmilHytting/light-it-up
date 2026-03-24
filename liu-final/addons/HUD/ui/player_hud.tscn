@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://uyyycl1ly2pt"]
+
+[ext_resource type="Script" uid="uid://cm0ldxjnecbyn" path="res://addons/HUD/ui/player_hud.gd" id="1_hsusx"]
+[ext_resource type="StyleBox" uid="uid://b3img8kwvryna" path="res://addons/HUD/ui/new_style_box_flat.tres" id="2_6h1er"]
+[ext_resource type="Texture2D" uid="uid://24oprlsjtlep" path="res://addons/HUD/ui/char/Fist.png" id="2_plwim"]
+[ext_resource type="Texture2D" uid="uid://btriyvqng7dln" path="res://addons/HUD/wallet.png" id="2_yls2n"]
+[ext_resource type="PackedScene" uid="uid://dsqjggbsmmf3j" path="res://addons/pickup-objects/Pistol/Canvas/PickupPrompt.tscn" id="3_6h1er"]
+[ext_resource type="PackedScene" uid="uid://26sibgy83cjm" path="res://addons/HUD/ui/Inventory/Inventory.tscn" id="3_c7k7k"]
+[ext_resource type="PackedScene" uid="uid://b55ewnltaaoa1" path="res://addons/HUD/ui/Inventory/inventory_panel.tscn" id="3_yls2n"]
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=413771148]
+script = ExtResource("1_hsusx")
+pistol_label = "2 Weapon"
+empty_ammo_text = "No more ammo"
+fists_icon = ExtResource("2_plwim")
+inventory_scene = ExtResource("3_c7k7k")
+
+[node name="TopLeftPanel" type="Control" parent="." unique_id=2066359603]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 65.00001
+offset_top = 843.0
+offset_right = 345.0
+offset_bottom = 993.0
+scale = Vector2(0.8393602, 0.8393602)
+
+[node name="StyleBoxFlat" type="Panel" parent="TopLeftPanel" unique_id=17548695]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 149.99994
+theme_override_styles/panel = ExtResource("2_6h1er")
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeftPanel" unique_id=1057132044]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 272.0
+offset_bottom = 28.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="TopLeftPanel/HealthBar" unique_id=1941827111]
+layout_mode = 0
+offset_left = 61.865784
+offset_top = -3.2345042
+offset_right = 281.86578
+offset_bottom = 20.765495
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+
+[node name="MoneyRow" type="HBoxContainer" parent="TopLeftPanel" unique_id=382698818]
+layout_mode = 0
+offset_left = 15.487981
+offset_top = 90.545105
+offset_right = 545.488
+offset_bottom = 561.5451
+scale = Vector2(0.10221248, 0.10221248)
+
+[node name="WalletIcon" type="TextureRect" parent="TopLeftPanel/MoneyRow" unique_id=1656730212]
+layout_mode = 2
+texture = ExtResource("2_yls2n")
+
+[node name="MoneyLabel" type="Label" parent="TopLeftPanel/MoneyRow/WalletIcon" unique_id=1395831943]
+layout_mode = 0
+offset_left = 798.0857
+offset_top = 104.09816
+offset_right = 838.0857
+offset_bottom = 127.09817
+scale = Vector2(13.4530115, 13.4530115)
+
+[node name="StaminaBar" type="ProgressBar" parent="TopLeftPanel" unique_id=1508084564]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 39.31556
+offset_right = 272.0
+offset_bottom = 59.31556
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="TopLeftPanel/StaminaBar" unique_id=1439069029]
+layout_mode = 0
+offset_left = 61.865784
+offset_top = -5.956929
+offset_right = 281.86578
+offset_bottom = 18.043072
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+vertical_alignment = 1
+
+[node name="EqiupedSlot" type="Control" parent="TopLeftPanel" unique_id=1931717792]
+anchors_preset = 0
+offset_left = 198.96106
+offset_top = 77.43993
+offset_right = 258.96106
+offset_bottom = 137.43993
+
+[node name="EquippedIcon" type="TextureRect" parent="TopLeftPanel/EqiupedSlot" unique_id=1429231228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BottomRightPanel" type="Control" parent="." unique_id=306213847]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AmmoPanel" type="Panel" parent="BottomRightPanel" unique_id=1168746589]
+custom_minimum_size = Vector2(220, 48)
+layout_mode = 0
+offset_left = 67.0
+offset_top = 768.0
+offset_right = 347.0
+offset_bottom = 878.0
+scale = Vector2(0.6574473, 0.6574473)
+theme_override_styles/panel = ExtResource("2_6h1er")
+
+[node name="AmmoLabel" type="Label" parent="BottomRightPanel/AmmoPanel" unique_id=1253373901]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 1.5210345
+offset_bottom = 1.5210342
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CenterPrompt" type="Control" parent="." unique_id=323338325]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -9.0
+offset_top = -157.0
+offset_right = 31.0
+offset_bottom = -117.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="InventoryPanel" parent="CenterPrompt" unique_id=1490071854 instance=ExtResource("3_yls2n")]
+layout_mode = 0
+offset_left = 37.0
+offset_top = -24.0
+offset_right = 657.0
+offset_bottom = 396.0
+
+[node name="InventoryPanel" parent="CenterPrompt/InventoryPanel" index="0" unique_id=1735940732]
+offset_top = -242.0
+offset_bottom = -242.0
+
+[node name="PickupPrompt" parent="CenterPrompt" unique_id=1291812426 instance=ExtResource("3_6h1er")]
+
+[editable path="CenterPrompt/InventoryPanel"]
+[editable path="CenterPrompt/InventoryPanel/InventoryPanel"]
+[editable path="CenterPrompt/InventoryPanel/CharacterSection"]
+[editable path="CenterPrompt/InventoryPanel/CharacterSection/WeaponRow/WeaponSlot"]
+[editable path="CenterPrompt/InventoryPanel/CharacterSection/FistRow/FistsSlot"]
+[editable path="CenterPrompt/PickupPrompt"]

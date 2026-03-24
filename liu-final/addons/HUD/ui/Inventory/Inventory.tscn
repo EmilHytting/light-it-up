@@ -1,0 +1,207 @@
+[gd_scene format=3 uid="uid://26sibgy83cjm"]
+
+[ext_resource type="StyleBox" uid="uid://jors4xve8or7" path="res://new_style_box_flat_2.tres" id="1_1asut"]
+[ext_resource type="Script" uid="uid://d17ius423kryn" path="res://addons/HUD/ui/Inventory/inventory.gd" id="1_10nmw"]
+[ext_resource type="StyleBox" uid="uid://cnwqy68mkurvl" path="res://new_style_box_flat_34FINAL.tres" id="3_wu1ww"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wu1ww"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0.09411765, 0.1882353, 0.25490198, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3882353, 0.7176471, 0.9098039, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+corner_detail = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h27vn"]
+bg_color = Color(0.06666667, 0.08627451, 0.11372549, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.16470589, 0.20784314, 0.2509804, 1)
+
+[node name="InventoryPanel" type="Control" unique_id=1908677830]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_10nmw")
+
+[node name="Panel" type="Panel" parent="." unique_id=1200316634]
+layout_mode = 0
+offset_left = 5.0
+offset_top = -3.0
+offset_right = 625.0
+offset_bottom = 497.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("1_1asut")
+
+[node name="CharacterButton" type="Button" parent="." unique_id=1008684516]
+custom_minimum_size = Vector2(84, 30)
+layout_mode = 0
+offset_left = 48.0
+offset_top = 433.0
+offset_right = 132.0
+offset_bottom = 473.0
+theme_override_colors/font_color = Color(0.8627451, 0.92156863, 0.98039216, 1)
+theme_override_colors/font_focus_color = Color(0.9490196, 0.98039216, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.5568628, 0.84705883, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_disabled_color = Color(0.43137255, 0.4862745, 0.5372549, 1)
+theme_override_colors/font_outline_color = Color(0.043137256, 0.06666667, 0.09411765, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = ExtResource("3_wu1ww")
+theme_override_styles/hover = SubResource("StyleBoxFlat_wu1ww")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_h27vn")
+text = "GEAR"
+
+[node name="HeaderRow" type="HBoxContainer" parent="." unique_id=324756132]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 20.0
+offset_right = 572.0
+offset_bottom = 66.0
+scale = Vector2(0.78224516, 0.78224516)
+theme_override_constants/separation = 150
+
+[node name="TitleBadge" type="PanelContainer" parent="HeaderRow" unique_id=856029351]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_wu1ww")
+
+[node name="TitleMargin" type="MarginContainer" parent="HeaderRow/TitleBadge" unique_id=2115434970]
+layout_mode = 2
+
+[node name="TitelLabel" type="Label" parent="HeaderRow/TitleBadge/TitleMargin" unique_id=504586919]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9490196, 0.9647059, 0.9843137, 1)
+theme_override_font_sizes/font_size = 24
+text = "Inventory"
+uppercase = true
+
+[node name="Close" type="HBoxContainer" parent="." unique_id=1839099195]
+layout_mode = 0
+offset_left = 582.0
+offset_top = 6.0
+offset_right = 626.0
+offset_bottom = 46.0
+scale = Vector2(0.5, 0.5)
+
+[node name="MenuBadge" type="PanelContainer" parent="Close" unique_id=241850466]
+layout_mode = 2
+theme_override_styles/panel = ExtResource("3_wu1ww")
+
+[node name="MenuButton" type="MenuButton" parent="Close/MenuBadge" unique_id=1598687136]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9098039, 0.93333334, 0.96862745, 1)
+theme_override_font_sizes/font_size = 14
+text = "✕"
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=389045752]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 70.0
+offset_right = 88.0
+offset_bottom = 110.0
+theme_override_constants/h_separation = 12
+theme_override_constants/v_separation = 12
+columns = 5
+
+[node name="StatusPanel" type="Control" parent="." unique_id=774619368]
+anchors_preset = 0
+offset_left = 177.0
+offset_top = 8.0
+offset_right = 375.20502
+offset_bottom = 66.555
+
+[node name="HealthBar" type="ProgressBar" parent="StatusPanel" unique_id=220774487]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 272.0
+offset_bottom = 28.0
+scale = Vector2(0.7, 0.7)
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="StatusPanel/HealthBar" unique_id=1152713540]
+layout_mode = 0
+offset_left = 55.714268
+offset_top = -3.2345042
+offset_right = 275.71426
+offset_bottom = 20.765495
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+text = "Health 100%"
+vertical_alignment = 1
+
+[node name="StaminaBar" type="ProgressBar" parent="StatusPanel" unique_id=984051431]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 39.31556
+offset_right = 272.0
+offset_bottom = 59.31556
+scale = Vector2(0.7, 0.7)
+value = 100.0
+show_percentage = false
+
+[node name="StaminaLabel" type="Label" parent="StatusPanel/StaminaBar" unique_id=871442244]
+layout_mode = 0
+offset_left = 57.14284
+offset_top = -3.3079436
+offset_right = 277.14285
+offset_bottom = 20.692057
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+text = "Stamina 100%"
+vertical_alignment = 1
+
+[node name="FoodBar" type="ProgressBar" parent="StatusPanel" unique_id=953956714]
+layout_mode = 0
+offset_left = 199.99998
+offset_top = 40.0
+offset_right = 460.0
+offset_bottom = 60.0
+scale = Vector2(0.7, 0.7)
+value = 100.0
+show_percentage = false
+
+[node name="FoodLabel" type="Label" parent="StatusPanel/FoodBar" unique_id=1335634201]
+layout_mode = 0
+offset_left = 57.14284
+offset_top = -3.3079436
+offset_right = 277.14285
+offset_bottom = 20.692057
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+text = "Hunger 100%"
+vertical_alignment = 1
+
+[node name="WaterBar" type="ProgressBar" parent="StatusPanel" unique_id=1439151937]
+layout_mode = 0
+offset_left = 199.99998
+offset_top = 8.000002
+offset_right = 460.0
+offset_bottom = 28.000002
+scale = Vector2(0.7, 0.7)
+value = 100.0
+show_percentage = false
+
+[node name="WaterLabel" type="Label" parent="StatusPanel/WaterBar" unique_id=1691761720]
+layout_mode = 0
+offset_left = 57.14284
+offset_top = -3.3079436
+offset_right = 277.14285
+offset_bottom = 20.692057
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+text = "Hydration   100%"
+vertical_alignment = 1

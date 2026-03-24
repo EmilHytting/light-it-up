@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://b8guv7cu5w1dn"]
+
+[ext_resource type="Script" uid="uid://xvbhvxupj7w7" path="res://addons/Scene/Scene-1/pistol_pickup.gd" id="1_ckjn7"]
+[ext_resource type="PackedScene" uid="uid://4ysqu41ruda3" path="res://addons/weapons/new_pistol_3/g17_gen5.glb" id="2_ckjn7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_a6gn0"]
+
+[node name="PistolPickup" type="Area3D" unique_id=788480785]
+script = ExtResource("1_ckjn7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=364816214]
+transform = Transform3D(0.295, 0, 0, 0, 0.295, 0, 0, 0, 0.295, 0.020301193, 0, 0)
+shape = SubResource("BoxShape3D_a6gn0")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1788296858 instance=ExtResource("2_ckjn7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25275597, 0, 0.14082396)
+
+[node name="Sketchfab_model" parent="Sketchfab_Scene" index="0" unique_id=1703780787]
+transform = Transform3D(1, 0, 0, 0, -0.9969813, 0.07764131, 0, -0.07764131, -0.9969813, -0.22900599, 0, 0)
+
+[node name="root" parent="Sketchfab_Scene/Sketchfab_model" index="0" unique_id=1236747673]
+transform = Transform3D(0.085, 0, 0, 0, 0.085, 0, 0, 0, 0.085, 0, 0, 0.1472575)
+
+[node name="g17 17rnd mag_2" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1788296858, 1946138126) index="2" unique_id=835705207]
+visible = false
+
+[node name="g17 17rnd empty mag_4" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1788296858, 1946138126) index="4" unique_id=2085876936]
+visible = false
+
+[node name="919_5" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1788296858, 1946138126) index="5" unique_id=349065389]
+visible = false
+
+[node name="919 case_6" parent="Sketchfab_Scene/Sketchfab_model/root/GLTF_SceneRootNode" parent_id_path=PackedInt32Array(1788296858, 1946138126) index="6" unique_id=2057309604]
+visible = false
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
+
+[editable path="Sketchfab_Scene"]

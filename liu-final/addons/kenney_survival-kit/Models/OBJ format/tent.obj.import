@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://clpfxs3wf2ecl"
+path="res://.godot/imported/tent.obj-b3e77b903aada243567e80ff51923ec6.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tent.obj-b3e77b903aada243567e80ff51923ec6.mesh"]
+
+source_file="res://addons/kenney_survival-kit/Models/OBJ format/tent.obj"
+dest_files=["res://.godot/imported/tent.obj-b3e77b903aada243567e80ff51923ec6.mesh", "res://.godot/imported/tent.obj-b3e77b903aada243567e80ff51923ec6.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

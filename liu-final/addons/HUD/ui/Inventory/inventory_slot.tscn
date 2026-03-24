@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://t6djtdn2wpsd"]
+
+[ext_resource type="StyleBox" uid="uid://b3img8kwvryna" path="res://addons/HUD/ui/new_style_box_flat.tres" id="1_urg5h"]
+[ext_resource type="Script" uid="uid://cwoxg2cycuc52" path="res://addons/HUD/ui/Inventory/inventory_slot.gd" id="2_rbdia"]
+
+[node name="InventorySlot" type="PanelContainer" unique_id=2037110692]
+custom_minimum_size = Vector2(96, 96)
+offset_right = 96.0
+offset_bottom = 96.0
+scale = Vector2(0.08000006, 0.08000009)
+theme_override_styles/panel = ExtResource("1_urg5h")
+script = ExtResource("2_rbdia")
+
+[node name="Icon" type="TextureRect" parent="." unique_id=1095324629]
+layout_mode = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="QuantityLabel" type="Label" parent="." unique_id=33565930]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14

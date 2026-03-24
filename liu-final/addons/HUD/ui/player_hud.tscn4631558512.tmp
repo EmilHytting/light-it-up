@@ -1,0 +1,170 @@
+[gd_scene format=3 uid="uid://uyyycl1ly2pt"]
+
+[ext_resource type="Script" uid="uid://cm0ldxjnecbyn" path="res://new_game_items/addons/HUD/ui/player_hud.gd" id="1_hsusx"]
+[ext_resource type="Texture2D" uid="uid://btriyvqng7dln" path="res://new_game_items/addons/HUD/wallet.png" id="2_yls2n"]
+[ext_resource type="PackedScene" uid="uid://dsqjggbsmmf3j" path="res://new_game_items/addons/pickup-objects/Pistol/Canvas/PickupPrompt.tscn" id="3_6h1er"]
+[ext_resource type="PackedScene" uid="uid://b55ewnltaaoa1" path="res://new_game_items/addons/HUD/ui/inventory_panel.tscn" id="3_yls2n"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wdtxm"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07058824, 0.09019608, 0.11372549, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.22745098, 0.2901961, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.33333334)
+shadow_size = 6
+
+[node name="PlayerHUD" type="CanvasLayer" unique_id=413771148]
+script = ExtResource("1_hsusx")
+
+[node name="TopLeftPanel" type="Control" parent="." unique_id=2066359603]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 66.0
+offset_top = 952.0
+offset_right = 326.0
+offset_bottom = 1062.0
+scale = Vector2(0.8393602, 0.8393602)
+
+[node name="StyleBoxFlat" type="Panel" parent="TopLeftPanel" unique_id=17548695]
+layout_mode = 0
+offset_right = 280.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wdtxm")
+
+[node name="HealthBar" type="ProgressBar" parent="TopLeftPanel" unique_id=1057132044]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 8.0
+offset_right = 272.0
+offset_bottom = 28.0
+value = 100.0
+show_percentage = false
+
+[node name="HealthLabel" type="Label" parent="TopLeftPanel/HealthBar" unique_id=1941827111]
+layout_mode = 0
+offset_left = 62.0
+offset_top = -2.0
+offset_right = 282.0
+offset_bottom = 22.0
+theme_override_colors/font_color = Color(0.9137255, 0.93333334, 0.9607843, 1)
+theme_override_font_sizes/font_size = 14
+text = "Health: 100/100"
+vertical_alignment = 1
+
+[node name="MoneyRow" type="HBoxContainer" parent="TopLeftPanel" unique_id=382698818]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 43.0
+offset_right = 545.0
+offset_bottom = 514.0
+scale = Vector2(0.10221248, 0.10221248)
+
+[node name="WalletIcon" type="TextureRect" parent="TopLeftPanel/MoneyRow" unique_id=1656730212]
+layout_mode = 2
+texture = ExtResource("2_yls2n")
+
+[node name="MoneyLabel" type="Label" parent="TopLeftPanel/MoneyRow/WalletIcon" unique_id=1395831943]
+layout_mode = 0
+offset_left = 798.0857
+offset_top = 104.09816
+offset_right = 838.0857
+offset_bottom = 127.09817
+scale = Vector2(13.4530115, 13.4530115)
+
+[node name="BottomRightPanel" type="Control" parent="." unique_id=306213847]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Slot1" type="Panel" parent="BottomRightPanel" unique_id=1673226567]
+layout_mode = 0
+offset_left = 679.0
+offset_top = 992.0
+offset_right = 735.0
+offset_bottom = 1042.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wdtxm")
+
+[node name="Label" type="Label" parent="BottomRightPanel/Slot1" unique_id=395892202]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 27.0
+scale = Vector2(0.9966816, 1.0141658)
+
+[node name="Slot2" type="Panel" parent="BottomRightPanel" unique_id=2090072815]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 992.0
+offset_right = 804.0
+offset_bottom = 1042.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wdtxm")
+
+[node name="Label" type="Label" parent="BottomRightPanel/Slot2" unique_id=1492514889]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 27.0
+
+[node name="AmmoPanel" type="Panel" parent="BottomRightPanel" unique_id=1168746589]
+layout_mode = 0
+offset_left = 814.0
+offset_top = 960.0
+offset_right = 1094.0
+offset_bottom = 1070.0
+scale = Vector2(0.83833224, 0.83833224)
+theme_override_styles/panel = SubResource("StyleBoxFlat_wdtxm")
+
+[node name="AmmoLabel" type="Label" parent="BottomRightPanel/AmmoPanel" unique_id=1253373901]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -78.0
+offset_top = -43.0
+offset_right = -38.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 2
+
+[node name="CraftingSlot" type="Panel" parent="BottomRightPanel" unique_id=1913015576]
+layout_mode = 0
+offset_left = 827.0
+offset_top = 898.0
+offset_right = 883.0
+offset_bottom = 948.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_wdtxm")
+
+[node name="Label" type="Label" parent="BottomRightPanel/CraftingSlot" unique_id=751986023]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 4.0
+offset_right = 48.0
+offset_bottom = 27.0
+
+[node name="CenterPrompt" type="Control" parent="." unique_id=323338325]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="InventoryPanel" parent="CenterPrompt" unique_id=1490071854 instance=ExtResource("3_yls2n")]
+layout_mode = 0
+
+[node name="PickupPrompt" parent="CenterPrompt" unique_id=1291812426 instance=ExtResource("3_6h1er")]
+
+[editable path="CenterPrompt/PickupPrompt"]

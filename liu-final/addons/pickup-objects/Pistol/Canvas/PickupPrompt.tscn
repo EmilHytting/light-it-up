@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://dsqjggbsmmf3j"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_voxig"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+bg_color = Color(0.07058824, 0.09019608, 0.11372549, 0.8)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.22745098, 0.2901961, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0, 0, 0, 0.33333334)
+shadow_size = 6
+
+[node name="PickupPrompt" type="CanvasLayer" unique_id=1291812426]
+
+[node name="Panel" type="Panel" parent="." unique_id=1709742557]
+offset_left = 825.0
+offset_top = 606.0
+offset_right = 1105.0
+offset_bottom = 716.0
+scale = Vector2(1, 0.44)
+tooltip_text = "You'll get a weapon."
+theme_override_styles/panel = SubResource("StyleBoxFlat_voxig")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Panel" unique_id=1390319297]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 27.272728
+offset_right = 220.0
+offset_bottom = 50.272728
+scale = Vector2(1, 2.181818)
+text = "[E] Pickup weapon"
+ellipsis_char = ""
+uppercase = true

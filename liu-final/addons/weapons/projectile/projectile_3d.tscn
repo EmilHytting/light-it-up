@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://d3akw18j58k43"]
+
+[ext_resource type="PackedScene" uid="uid://b46qj8dclb0iu" path="res://new_game_items/addons/weapons/Bullets/low-poly_9mm_bullet.glb" id="1_ynp5r"]
+
+[node name="Projectile3D" unique_id=1681904601 instance=ExtResource("1_ynp5r")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)

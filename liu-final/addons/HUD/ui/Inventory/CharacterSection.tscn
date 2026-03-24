@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://ck2xanrystd4w"]
+
+[ext_resource type="Script" uid="uid://c181ips7tv6mf" path="res://addons/HUD/ui/Inventory/character_section.gd" id="1_v38st"]
+[ext_resource type="Texture2D" uid="uid://24oprlsjtlep" path="res://addons/HUD/ui/char/Fist.png" id="2_bberu"]
+[ext_resource type="Texture2D" uid="uid://u4my0fyuhh50" path="res://addons/HUD/ui/char/OnlyBodyHUD.png" id="2_h1ea5"]
+[ext_resource type="PackedScene" uid="uid://t6djtdn2wpsd" path="res://addons/HUD/ui/Inventory/inventory_slot.tscn" id="2_w3u32"]
+[ext_resource type="StyleBox" uid="uid://jors4xve8or7" path="res://new_style_box_flat_2.tres" id="2_w7cmx"]
+
+[node name="CharacterSection" type="Control" unique_id=1854340027]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1320.0
+offset_bottom = -380.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+script = ExtResource("1_v38st")
+fist_icon = ExtResource("2_bberu")
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1131832838]
+layout_mode = 0
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 599.0
+offset_bottom = 698.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("2_w7cmx")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer" unique_id=1736962701]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer" unique_id=1754980330]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer" unique_id=161393179]
+layout_mode = 2
+
+[node name="WeaponRow" type="HBoxContainer" parent="." unique_id=341855553]
+layout_mode = 0
+offset_left = 455.00006
+offset_top = 280.0
+offset_right = 558.00006
+offset_bottom = 376.0
+scale = Vector2(0.8, 0.8)
+mouse_filter = 2
+alignment = 1
+
+[node name="WeaponSlot" parent="WeaponRow" unique_id=2037110692 instance=ExtResource("2_w3u32")]
+layout_mode = 2
+
+[node name="Icon" parent="WeaponRow/WeaponSlot" index="0" unique_id=1095324629]
+visible = false
+
+[node name="QuantityLabel" parent="WeaponRow/WeaponSlot" index="1" unique_id=33565930]
+visible = false
+
+[node name="WeaponHint" type="Label" parent="WeaponRow/WeaponSlot" unique_id=1605686188]
+layout_mode = 2
+text = "WEAPON"
+uppercase = true
+
+[node name="WeaponText" type="Label" parent="WeaponRow" unique_id=1544813921]
+layout_mode = 2
+
+[node name="FistRow" type="HBoxContainer" parent="." unique_id=551357916]
+layout_mode = 0
+offset_left = 56.00006
+offset_top = 282.0
+offset_right = 157.00009
+offset_bottom = 378.0
+scale = Vector2(0.8, 0.8)
+
+[node name="FistsSlot" parent="FistRow" unique_id=300635843 instance=ExtResource("2_w3u32")]
+layout_mode = 2
+
+[node name="Icon" parent="FistRow/FistsSlot" index="0" unique_id=1095324629]
+visible = false
+
+[node name="QuantityLabel" parent="FistRow/FistsSlot" index="1" unique_id=33565930]
+visible = false
+
+[node name="WeaponHint" type="Label" parent="FistRow/FistsSlot" unique_id=1038644050]
+layout_mode = 2
+text = "FISTS"
+horizontal_alignment = 1
+vertical_alignment = 1
+uppercase = true
+
+[node name="FistsText" type="Label" parent="FistRow" unique_id=141196582]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1170919303]
+layout_mode = 0
+offset_left = -624.00006
+offset_top = -130.0
+offset_right = 43.99994
+offset_bottom = 538.0
+scale = Vector2(2.743936, 1.4595395)
+mouse_filter = 2
+texture = ExtResource("2_h1ea5")
+expand_mode = 1
+
+[editable path="WeaponRow/WeaponSlot"]
+[editable path="FistRow/FistsSlot"]

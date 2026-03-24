@@ -1,0 +1,217 @@
+[gd_scene format=3 uid="uid://dc4y3hn1h4baw"]
+
+[ext_resource type="PackedScene" uid="uid://1q8dl6y6w0ge" path="res://new_game_items/addons/player_new/player.tscn" id="1_5ml8u"]
+[ext_resource type="Material" uid="uid://cgvbjs8w5qjvc" path="res://new_game_items/addons/Scene/Scene-1/Materials/Mountain.tres" id="1_sjyfs"]
+[ext_resource type="Material" uid="uid://g3yybwnilwth" path="res://new_game_items/addons/Scene/Scene-1/Materials/grass.tres" id="2_umri5"]
+[ext_resource type="ArrayMesh" uid="uid://najrmrp6bped" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/rock-a.obj" id="4_q4hdl"]
+[ext_resource type="ArrayMesh" uid="uid://bhbr7d4s78fev" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/rock-b.obj" id="5_64q7y"]
+[ext_resource type="ArrayMesh" uid="uid://can7741f23bug" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/rock-c.obj" id="6_brgwb"]
+[ext_resource type="ArrayMesh" uid="uid://ckf5kp0nt1jcq" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/structure-metal-doorway.obj" id="7_p8dod"]
+[ext_resource type="ArrayMesh" uid="uid://304m7s4hi14l" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/structure-metal-floor.obj" id="8_dhsdw"]
+[ext_resource type="ArrayMesh" uid="uid://qsp7upodn4bo" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/campfire-pit.obj" id="9_g7i6s"]
+[ext_resource type="Script" uid="uid://e45vur5yp0mw" path="res://new_game_items/addons/Scene/Scene-1/campfire_pit.gd" id="10_64q7y"]
+[ext_resource type="PackedScene" uid="uid://noxv6i1qgag1" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/Textures/low_poly_fire.glb" id="10_ad2lx"]
+[ext_resource type="ArrayMesh" uid="uid://1imgbjpyhngf" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/chest.obj" id="11_kl0it"]
+[ext_resource type="AudioStream" uid="uid://b7ps1l5nrgsb2" path="res://new_game_items/addons/sounds/campfire_sound.mp3" id="12_brgwb"]
+[ext_resource type="ArrayMesh" uid="uid://dseh1egytthng" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/tent-canvas.obj" id="12_mvfh3"]
+[ext_resource type="PackedScene" uid="uid://dxpoa7162axq6" path="res://new_game_items/addons/weapons/normal_pistol/Pistol.glb" id="13_yx1mg"]
+[ext_resource type="ArrayMesh" uid="uid://dr5hiu11w8x0c" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/barrel-open.obj" id="14_b1r6f"]
+[ext_resource type="ArrayMesh" uid="uid://bolm56kr42nfy" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/bedroll.obj" id="15_44ssu"]
+[ext_resource type="ArrayMesh" uid="uid://bvlnpqnoojy53" path="res://new_game_items/addons/kenney_survival-kit/Models/OBJ format/floor.obj" id="16_ivywj"]
+
+[sub_resource type="PhysicalSkyMaterial" id="PhysicalSkyMaterial_5ml8u"]
+mie_coefficient = 0.01
+sun_disk_scale = 4.0
+energy_multiplier = 1.2
+
+[sub_resource type="Sky" id="Sky_gmctb"]
+sky_material = SubResource("PhysicalSkyMaterial_5ml8u")
+
+[sub_resource type="Environment" id="Environment_lxdj7"]
+background_mode = 2
+sky = SubResource("Sky_gmctb")
+reflected_light_source = 2
+tonemap_mode = 3
+tonemap_white = 6.0
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+glow_enabled = true
+fog_light_color = Color(0.5574801, 0.592289, 0.6464354, 1)
+fog_height = 10.0
+fog_height_density = 0.1
+
+[node name="Game" type="Node3D" unique_id=1997610527]
+
+[node name="Player" parent="." unique_id=1625959554 instance=ExtResource("1_5ml8u")]
+transform = Transform3D(-0.60694593, 0, 0.7947431, 0, 1, 0, -0.7947431, 0, -0.60694593, 2.6512785, 20.459538, -2.3579648)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=208749348]
+environment = SubResource("Environment_lxdj7")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=786624835]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.7071068, -0.7071068, -0.5, 0.5, 0, 0, 0)
+light_color = Color(1, 0.94509804, 0.8392157, 1)
+light_energy = 3.0
+shadow_enabled = true
+shadow_bias = 0.02
+shadow_normal_bias = 1.0
+shadow_blur = 2.0
+
+[node name="Top" type="CSGBox3D" parent="." unique_id=1215580584]
+transform = Transform3D(1.1171554, 0, 0, 0, 1, 0, 0, 0, 15.685875, 0.06486893, 12.892304, 0.033229828)
+use_collision = true
+size = Vector3(15, 15, 1)
+material = ExtResource("1_sjyfs")
+
+[node name="Second" type="CSGBox3D" parent="Top" unique_id=219470420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 2.0948653, -15.1980505, -7.617532, 0)
+size = Vector3(15.54895, 15, 1)
+material = ExtResource("1_sjyfs")
+
+[node name="Third" type="CSGBox3D" parent="Top" unique_id=471677728]
+transform = Transform3D(1, 0, 0, 0, 0.67633414, 0, 0, 0, 1, -29.324791, -7.928663, -0.5593509)
+size = Vector3(15, 15, 1)
+material = ExtResource("1_sjyfs")
+
+[node name="Quad" type="CSGBox3D" parent="Top" unique_id=940689969]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -6.179996, -1.0026785)
+size = Vector3(15, 15, 1)
+material = ExtResource("1_sjyfs")
+
+[node name="Third2" type="CSGBox3D" parent="Top" unique_id=1271445574]
+transform = Transform3D(1, 0, 0, 0, 0.67633414, 0, 0, 0, 1, -22.426989, -8.500589, 1.2458537)
+size = Vector3(15, 15, 1)
+material = ExtResource("2_umri5")
+
+[node name="Ground_Floor" type="CSGBox3D" parent="." unique_id=14490404]
+transform = Transform3D(13.120035, 0, 0, 0, 0.01518935, 0, 0, 0, 116.51667, 0.02904892, 0.07523918, -0.0045280457)
+use_collision = true
+flip_faces = true
+size = Vector3(6, 10, 1)
+material = ExtResource("2_umri5")
+
+[node name="Top Rocks" type="MeshInstance3D" parent="." unique_id=1310350953]
+transform = Transform3D(1.2050868, 0, -3.8141534, 0, 4, 0, 3.8141534, 0, 1.2050868, 7.266138, 20.42928, -4.4832034)
+mesh = ExtResource("4_q4hdl")
+
+[node name="RockB" type="MeshInstance3D" parent="Top Rocks" unique_id=261700081]
+transform = Transform3D(1.0836426, 0, 0.6230719, 0, 1.25, 0, -0.6230719, 0, 1.0836426, -0.5166654, -4.7683716e-07, 0.10082197)
+mesh = ExtResource("5_64q7y")
+
+[node name="RockC" type="MeshInstance3D" parent="Top Rocks" unique_id=1171775397]
+transform = Transform3D(0.82682043, -0.0040950445, -0.9374704, 0.0037178188, 1.2499926, -0.0021811961, 0.9374722, -0.001345511, 0.8268278, 0.52898455, 0, 0.24010396)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC2" type="MeshInstance3D" parent="Top Rocks" unique_id=2056921804]
+transform = Transform3D(0.6020123, 0.00012103142, 1.0954821, 0.0037178195, 1.2499927, -0.002181196, -1.0954758, 0.0043087294, 0.6020082, -0.7097607, 0, 0.85979664)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockB2" type="MeshInstance3D" parent="Top Rocks" unique_id=1546818451]
+transform = Transform3D(0.28720143, 0, -1.2165587, 0, 1.2499999, 0, 1.2165587, 0, 0.28720143, 1.3141758, -4.7683716e-07, 0.5485827)
+mesh = ExtResource("5_64q7y")
+
+[node name="RockC3" type="MeshInstance3D" parent="Top Rocks" unique_id=1553506240]
+transform = Transform3D(0.82682043, -0.0040950445, -0.9374704, 0.0037178188, 1.2499926, -0.0021811961, 0.9374722, -0.001345511, 0.8268278, 1.9830906, 0, 0.7680874)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockA2" type="MeshInstance3D" parent="Top Rocks" unique_id=1644244873]
+transform = Transform3D(-0.09155375, 0, -0.99580014, 0, 1, 0, 0.99580014, 0, -0.09155375, 2.4694266, 0, 1.1779773)
+mesh = ExtResource("4_q4hdl")
+
+[node name="RockA3" type="MeshInstance3D" parent="Top Rocks" unique_id=247668591]
+transform = Transform3D(-0.31046072, 0, -0.9505862, 0, 1, 0, 0.9505862, 0, -0.31046072, 2.202327, 0, 2.159791)
+mesh = ExtResource("4_q4hdl")
+
+[node name="RockB3" type="MeshInstance3D" parent="Top Rocks" unique_id=515613147]
+transform = Transform3D(0.2558552, 0, -1.2235351, 0, 1.25, 0, 1.2235351, 0, 0.2558552, 2.262934, -4.7683716e-07, 1.4322363)
+mesh = ExtResource("5_64q7y")
+
+[node name="RockC4" type="MeshInstance3D" parent="Top Rocks" unique_id=1807494573]
+transform = Transform3D(-0.39003843, -0.0009122237, -1.1875899, 0.00371782, 1.2499926, -0.0021811964, 1.1875844, -0.0042127953, -0.3900332, 1.9632306, 0.003522396, 2.7208357)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockA4" type="MeshInstance3D" parent="Top Rocks" unique_id=2141889292]
+transform = Transform3D(-0.7581912, 0, -0.65203226, 0, 1, 0, 0.65203226, 0, -0.7581912, 1.5703716, 0, 3.6450248)
+mesh = ExtResource("4_q4hdl")
+
+[node name="RockB4" type="MeshInstance3D" parent="Top Rocks" unique_id=63400686]
+transform = Transform3D(-0.4153452, 0, -1.1789776, 0, 1.25, 0, 1.1789776, 0, -0.4153452, 1.6240923, -4.7683716e-07, 2.8934674)
+mesh = ExtResource("5_64q7y")
+
+[node name="RockC5" type="MeshInstance3D" parent="Top Rocks" unique_id=1758351927]
+transform = Transform3D(-1.2485833, 0.0038172302, 0.05937168, 0.0037178197, 1.2499923, -0.0021811964, -0.059378237, -0.0020021354, -1.2485873, 1.1968107, 0.003522396, 3.997141)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC6" type="MeshInstance3D" parent="Top Rocks" unique_id=450182475]
+transform = Transform3D(-0.36377823, 0.0031687657, 1.1958909, 0.003717819, 1.2499927, -0.002181196, -1.1958892, 0.0029221082, -0.36378556, -1.3649006, 0, 3.138774)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC7" type="MeshInstance3D" parent="Top Rocks" unique_id=1678579996]
+transform = Transform3D(-1.1334165, 0.0042908853, 0.5271136, 0.0037178202, 1.2499923, -0.002181196, -0.52711815, -0.00040999067, -1.1334225, -0.94648427, 0.003522396, 3.4715378)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC8" type="MeshInstance3D" parent="Top Rocks" unique_id=438585015]
+transform = Transform3D(-0.2910226, 0.0025350126, 0.9567128, 0.0029742555, 0.99999404, -0.001744956, -0.95671153, 0.0023376867, -0.2910284, -1.0527391, 0, 3.3442438)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC9" type="MeshInstance3D" parent="Top Rocks" unique_id=1354738973]
+transform = Transform3D(-0.7845594, 0.0034154502, 0.6200442, 0.0029742538, 0.9999939, -0.0017449557, -0.62004656, 0.0004751475, -0.784565, 0.7529615, 0.003522396, 3.9499326)
+mesh = ExtResource("6_brgwb")
+
+[node name="RockC10" type="MeshInstance3D" parent="Top Rocks" unique_id=1164013763]
+transform = Transform3D(0.50224733, 0.0005035724, 1.1446601, 0.0037178183, 1.2499925, -0.0021811952, -1.1446542, 0.0042809118, 0.5022427, -1.3077624, 0, 2.5064626)
+mesh = ExtResource("6_brgwb")
+
+[node name="TopHouse" type="MeshInstance3D" parent="." unique_id=1796667226]
+transform = Transform3D(-4.371139e-07, 0, -10, 0, 10, 0, 10, 0, -4.371139e-07, -10.142226, 20.392303, 0.39259052)
+mesh = ExtResource("7_p8dod")
+
+[node name="StructureMetalDoorway2" type="MeshInstance3D" parent="TopHouse" unique_id=1662683416]
+transform = Transform3D(0.009721272, 0, 0.999953, 0, 1, 0, -0.999953, 0, 0.009721272, -0.5274541, 0, -0.9719577)
+mesh = ExtResource("7_p8dod")
+
+[node name="StructureMetalFloor" type="MeshInstance3D" parent="TopHouse" unique_id=731077476]
+transform = Transform3D(-1.5298987e-07, 0, 2.5, 0, 2.5, 0, -3.5, 0, -1.09278474e-07, -0.076321244, 2.3841858e-07, -1.0240458)
+mesh = ExtResource("8_dhsdw")
+
+[node name="CampfirePit" type="MeshInstance3D" parent="." unique_id=2078958682]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0.9394171, 20.392303, 1.8947079)
+mesh = ExtResource("9_g7i6s")
+script = ExtResource("10_64q7y")
+
+[node name="firescene" parent="CampfirePit" unique_id=214142709 instance=ExtResource("10_ad2lx")]
+transform = Transform3D(0.053922463, 0, 0, 0, 0.049999997, 0, 0, 0, -0.044016313, 0.001126945, 0, 0.013866186)
+
+[node name="AnimationPlayer" parent="CampfirePit/firescene" index="1" unique_id=876525052]
+process_mode = 3
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="CampfirePit" unique_id=44359253]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0.15761375, 0)
+stream = ExtResource("12_brgwb")
+volume_db = 17.944
+parameters/looping = true
+
+[node name="Chest" type="MeshInstance3D" parent="." unique_id=545420622]
+transform = Transform3D(-1.7164881, 0, -1.0264834, 0, 2, 0, 1.0264834, 0, -1.7164881, 2.328567, 20.392303, 2.557586)
+mesh = ExtResource("11_kl0it")
+
+[node name="TentCanvas" type="MeshInstance3D" parent="." unique_id=1207399534]
+transform = Transform3D(3.2049909, 0, 1.4064257, 0, 3.5000005, 0, -1.4064257, 0, 3.2049909, 1.0795764, 20.392303, 3.9890816)
+mesh = ExtResource("12_mvfh3")
+
+[node name="Root Scene" parent="." unique_id=653925322 instance=ExtResource("13_yx1mg")]
+transform = Transform3D(0.09132332, 0, 0, 0, 0.0036202085, -0.14158495, 0, 0.115905575, 0.0044222814, 1.0226839, 20.415613, 2.4683094)
+
+[node name="BarrelOpen" type="MeshInstance3D" parent="." unique_id=1992837290]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8384521, 20.392303, 2.7530782)
+mesh = ExtResource("14_b1r6f")
+
+[node name="Bedroll" type="MeshInstance3D" parent="." unique_id=1839699032]
+transform = Transform3D(-1.8649883, 0, -0.72237015, 0, 2, 0, 0.72237015, 0, -1.8649883, 0.9430399, 20.442303, 3.8072076)
+mesh = ExtResource("15_44ssu")
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=748821895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8546394, 20.392303, 2.7609556)
+mesh = ExtResource("16_ivywj")
+
+[editable path="CampfirePit/firescene"]

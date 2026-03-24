@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://cdr1vl1ic0n1d"]
+
+[ext_resource type="PackedScene" uid="uid://4ysqu41ruda3" path="res://new_game_items/addons/weapons/new_pistol_3/g17_gen5.glb" id="1_cm2bk"]
+[ext_resource type="Script" uid="uid://p1wrch4p7awu" path="res://new_game_items/addons/weapons/new_pistol_3/1/glock_g_17.gd" id="1_op0bm"]
+[ext_resource type="PackedScene" uid="uid://4i8ewvtq5mke" path="res://new_game_items/addons/weapons/new_pistol_3/1/Magazine-Alone/standard_rndmag_g17.tscn" id="2_6veuj"]
+[ext_resource type="AudioStream" uid="uid://w4fmrqhabxb1" path="res://new_game_items/addons/weapons/weapon_sounds/glock_sound.wav" id="3_av5i5"]
+
+[sub_resource type="Animation" id="Animation_op0bm"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode/g17g5mos slide_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.06499907, 0.5201093, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_1nwow"]
+resource_name = "shot"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode/g17g5mos slide_0:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.06499907, 0.5201093, 0), Vector3(-0.055, 0.52, 0), Vector3(0.06499907, 0.5201093, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_sojgd"]
+_data = {
+&"RESET": SubResource("Animation_op0bm"),
+&"shot": SubResource("Animation_1nwow")
+}
+
+[node name="Glock_g17" type="Node3D" unique_id=1092506160]
+script = ExtResource("1_op0bm")
+
+[node name="Glock_G17" parent="." unique_id=1983395566 instance=ExtResource("1_cm2bk")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0893414, -1.1920929e-07, -0.12571454)
+
+[node name="GLTF_SceneRootNode" parent="Glock_G17/Sketchfab_model/root" parent_id_path=PackedInt32Array(1983395566, 1216658809) index="0" unique_id=1563833989]
+transform = Transform3D(1, 0, 0, 0, 2.220446e-16, -1, 0, 1, 2.220446e-16, 0.40466136, 1.5967537e-16, 0.71911395)
+
+[node name="g17 17rnd mag_2" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode" index="2" unique_id=2075565156]
+visible = false
+
+[node name="g17 17rnd empty mag_4" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode" index="4" unique_id=1147043770]
+visible = false
+
+[node name="Object_19" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode/g17 17rnd empty mag_4" index="0" unique_id=913386284]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1120789, 0.17365086, 0.70143706)
+
+[node name="Object_20" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode/g17 17rnd empty mag_4" index="1" unique_id=1406236092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.189734, 0, 0)
+
+[node name="919_5" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode" index="5" unique_id=2107440959]
+visible = false
+
+[node name="919 case_6" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode" index="6" unique_id=1294366771]
+visible = false
+
+[node name="Object_25" parent="Glock_G17/Sketchfab_model/root/GLTF_SceneRootNode/919 case_6" index="0" unique_id=1209076857]
+visible = false
+
+[node name="MagazineSocket" type="Marker3D" parent="Glock_G17" unique_id=1240910281]
+
+[node name="g17 17rnd mag_2" parent="Glock_G17/MagazineSocket" unique_id=1732101589 instance=ExtResource("2_6veuj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2290026, 0.6545182, 0)
+
+[node name="Muzzle" type="Marker3D" parent="Glock_G17" unique_id=1226526470]
+unique_name_in_owner = true
+transform = Transform3D(1, -5.9604645e-08, 2.0861626e-07, 5.5879354e-09, 0.9999979, -7.916242e-09, -1.0430813e-07, -2.7008355e-08, 1, 1.5829145, 1.2875042, 0.0007929482)
+
+[node name="ShellEject" type="Marker3D" parent="Glock_G17" unique_id=1112911767]
+transform = Transform3D(0.083590806, 0, -0.9965002, 0.49825007, 0.86602545, 0.041795436, 0.86299443, -0.5, 0.07239184, 0.21401536, 1.3904078, 0.123973444)
+
+[node name="Glock_Sound" type="AudioStreamPlayer3D" parent="Glock_G17" unique_id=285198104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0893414, 1.1920929e-07, 0.12571454)
+stream = ExtResource("3_av5i5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1216300627]
+libraries/ = SubResource("AnimationLibrary_sojgd")
+
+[editable path="Glock_G17"]

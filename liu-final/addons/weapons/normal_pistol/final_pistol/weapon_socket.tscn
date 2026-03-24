@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://24v1lywvvswd"]
+
+[ext_resource type="PackedScene" uid="uid://dxpoa7162axq6" path="res://new_game_items/addons/weapons/normal_pistol/Pistol.glb" id="1_jb0tx"]
+[ext_resource type="AudioStream" uid="uid://w4fmrqhabxb1" path="res://new_game_items/addons/weapons/weapon_sounds/glock_sound.wav" id="2_85j2i"]
+
+[node name="WeaponSocket" type="Node3D" unique_id=1733957502]
+transform = Transform3D(0.9699937, -0.15658505, -0.18599662, 0.2138269, 0.18529436, 0.9591366, -0.11572264, -0.9701271, 0.21321638, 0, 0, 0)
+
+[node name="gun_model_poly" parent="." unique_id=653925322 instance=ExtResource("1_jb0tx")]
+transform = Transform3D(0.00016488806, -0.0014423358, 9.324115e-05, 0.00040078792, -2.2671022e-05, -0.0014359696, 0.0011648262, 0.00021196854, 0.00048088224, 6.1449595e-05, 0.00033173081, -0.00021155947)
+
+[node name="Pistol_5" parent="gun_model_poly/RootNode" parent_id_path=PackedInt32Array(653925322, 2094611728) index="0" unique_id=2086184742]
+transform = Transform3D(100, 0, 0, 0, -3.8851535e-06, 100, 0, -88.88195, -4.371139e-06, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="gun_model_poly" unique_id=1813448652]
+unique_name_in_owner = true
+transform = Transform3D(1, -5.9604645e-08, 2.0861626e-07, 5.5879354e-09, 0.9999979, -7.916242e-09, -1.0430813e-07, -2.7008355e-08, 1, 1.4874988, 0.5487747, 0.015573621)
+
+[node name="Glock_Sound" type="AudioStreamPlayer3D" parent="gun_model_poly" unique_id=100625375]
+stream = ExtResource("2_85j2i")
+
+[editable path="gun_model_poly"]
